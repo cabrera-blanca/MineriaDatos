@@ -139,7 +139,16 @@ Variables de entorno: `MODEL_DIR` (carpeta del modelo, default `models`) y `LOG_
 pytest -q
 ```
 Los tests de la API y del predictor usan un modelo mínimo entrenado con datos sintéticos, por lo que no necesitan
-`dvc pull` ni acceso a DagsHub. Los tests del modelo real se omiten automáticamente si `models/` no existe.
+`dvc pull` ni acceso a DagsHub.
+
+Las pruebas de integración con el modelo real (`tests/test_real_model.py`) necesitan `dvc pull`. En desarrollo se
+omiten si faltan los artefactos. **Para aceptar una entrega o release son obligatorias**: con `REQUIRE_REAL_MODEL=1`,
+si falta el modelo o el lote de scoring, `pytest` falla y la versión no se publica.
+
+```bash
+dvc pull
+REQUIRE_REAL_MODEL=1 pytest -q                  # PowerShell: $env:REQUIRE_REAL_MODEL="1"; pytest -q
+```
 
 ### 4. Docker y Docker Compose
 
@@ -160,7 +169,7 @@ trae un `HEALTHCHECK` sobre `/health`. No contiene secretos: `.env`, `.dvc/confi
 git clone → pip install -r requirements.txt → dvc pull → pytest → docker build → docker compose up → POST /predict → respuesta
 ```
 
-Ejecutado así: en un clon limpio con `dvc pull` pasan los 40 tests; con Docker el contenedor queda `healthy`
+Ejecutado así en la Entrega 2: en un clon limpio con `dvc pull` pasaron sus 40 tests; con Docker el contenedor queda `healthy`
 (imagen de unos 660 MB, usuario `appuser`) y `/predict` con `examples/predict_request_valid.json` responde `CHURN`,
 probabilidad 0,7694 y riesgo `HIGH`; con `predict_request_invalid.json` responde 422.
 El modelo cargado es la versión 1 del Model Registry de DagsHub (run `f8b894e8…`, commit `672d838` = tag `entrega-1`).
