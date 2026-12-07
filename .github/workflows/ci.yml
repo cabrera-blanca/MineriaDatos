@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -14,9 +15,16 @@ jobs:
     name: Tests y build de la imagen
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write    # crear el release
+      packages: write    # publicar la imagen en GHCR
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/customer-churn-api
     steps:
       - name: Descargar el código
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Instalar Python
         uses: actions/setup-python@v6
@@ -48,7 +56,10 @@ jobs:
         run: pytest -q
 
       - name: Construir la imagen Docker
-        run: docker build -t customer-churn-api:ci .
+        run: |
+          docker build -t customer-churn-api:ci \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            --label org.opencontainers.image.revision=${{ github.sha }} .
 
       - name: Probar el contenedor (/health y /predict)
         run: |
@@ -66,3 +77,21 @@ jobs:
       - name: Logs del contenedor
         if: always()
         run: docker logs churn-api || true
+
+      # Solo con un tag de versión (v1.0.0) y si todo lo anterior pasó. Se publica la misma imagen probada.
+      - name: Publicar la imagen en GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag customer-churn-api:ci "$IMAGE:$GITHUB_REF_NAME"
+          docker push "$IMAGE:$GITHUB_REF_NAME"
+
+      - name: Crear el release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes "Imagen: $IMAGE:$GITHUB_REF_NAME" --generate-notes

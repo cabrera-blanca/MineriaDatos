@@ -185,6 +185,19 @@ checkout → instalar dependencias → dvc pull → pytest (REQUIRE_REAL_MODEL=1
 Si un paso falla, los siguientes no se ejecutan. Requiere dos secrets del repositorio
 (*Settings → Secrets and variables → Actions*): `DAGSHUB_USER` y `DAGSHUB_TOKEN`.
 
+## Publicación de versiones (GHCR)
+
+La imagen se publica solo cuando se crea un tag de versión, y solo si pasaron las pruebas, el build y la
+comprobación del contenedor:
+
+```bash
+git tag -a v1.0.0 -m "Primera versión publicada"
+git push origin v1.0.0
+```
+
+GitHub Actions publica `ghcr.io/cabrera-blanca/customer-churn-api:v1.0.0` y crea el release. No se usa `latest`:
+cada despliegue indica la versión exacta. Para descargarla: `docker pull ghcr.io/cabrera-blanca/customer-churn-api:v1.0.0`.
+
 ## Decisiones de diseño
 
 - **Partición**: 80/20 estratificada por `Churn`, `random_state=42`. El test se evalúa una sola vez por modelo y **no interviene en la selección**.

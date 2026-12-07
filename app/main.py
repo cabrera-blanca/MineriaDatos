@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Customer Churn API",
-    version="0.2.0",
+    version="1.0.0",
     description="Estima la probabilidad de abandono de un cliente de telecomunicaciones y devuelve un nivel de riesgo.",
     lifespan=lifespan,
 )
