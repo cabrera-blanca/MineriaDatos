@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Tests y build de la imagen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v5
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # Las credenciales viven en los secrets del repositorio, nunca en el código
+      - name: Descargar datos y modelo (DVC)
+        env:
+          DAGSHUB_USER: ${{ secrets.DAGSHUB_USER }}
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          if [ -z "$DAGSHUB_USER" ] || [ -z "$DAGSHUB_TOKEN" ]; then
+            echo "::error::Faltan los secrets DAGSHUB_USER y/o DAGSHUB_TOKEN (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          dvc remote modify --local dagshub user "$DAGSHUB_USER"
+          dvc remote modify --local dagshub password "$DAGSHUB_TOKEN"
+          # data/production no se descarga: queda reservado para el análisis de drift
+          dvc pull data/raw/customer_churn_historical.csv.dvc data/scoring/scoring_batch.csv.dvc models.dvc
+
+      - name: Tests (el modelo real es obligatorio)
+        env:
+          REQUIRE_REAL_MODEL: "1"
+        run: pytest -q
+
+      - name: Construir la imagen Docker
+        run: docker build -t customer-churn-api:ci .
+
+      - name: Probar el contenedor (/health y /predict)
+        run: |
+          docker run -d --name churn-api -p 8000:8000 customer-churn-api:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8000/health && break
+            sleep 2
+          done
+          echo
+          curl -fsS http://localhost:8000/health
+          echo
+          curl -fsS -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" -d @examples/predict_request_valid.json
+
+      - name: Logs del contenedor
+        if: always()
+        run: docker logs churn-api || true

@@ -34,7 +34,7 @@ Predice la probabilidad de abandono (`Churn`) de clientes de una telco. Clasific
 ├── docs/informe_entrega1.md        # resultados y justificación de la selección del modelo
 └── scripts/setup_remotes.sh        # configura DagsHub (DVC remote)
 ```
-(`monitoring/` y `.github/` quedan para la entrega final.)
+(`.github/workflows/ci.yml` es la integración continua; `monitoring/` queda para el análisis de drift.)
 
 ## Instalación
 
@@ -173,6 +173,17 @@ Ejecutado así en la Entrega 2: en un clon limpio con `dvc pull` pasaron sus 40 
 (imagen de unos 660 MB, usuario `appuser`) y `/predict` con `examples/predict_request_valid.json` responde `CHURN`,
 probabilidad 0,7694 y riesgo `HIGH`; con `predict_request_invalid.json` responde 422.
 El modelo cargado es la versión 1 del Model Registry de DagsHub (run `f8b894e8…`, commit `672d838` = tag `entrega-1`).
+
+## Integración continua (GitHub Actions)
+
+`.github/workflows/ci.yml` se ejecuta en cada push a `main`, en cada pull request y a mano (*Run workflow*):
+
+```
+checkout → instalar dependencias → dvc pull → pytest (REQUIRE_REAL_MODEL=1) → docker build → /health y /predict
+```
+
+Si un paso falla, los siguientes no se ejecutan. Requiere dos secrets del repositorio
+(*Settings → Secrets and variables → Actions*): `DAGSHUB_USER` y `DAGSHUB_TOKEN`.
 
 ## Decisiones de diseño
 
