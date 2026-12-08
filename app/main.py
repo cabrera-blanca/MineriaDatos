@@ -22,7 +22,7 @@ from fastapi.responses import JSONResponse
 from app.schemas import CustomerFeatures, HealthResponse, PredictionResponse
 from src.inference.predictor import ChurnPredictor
 
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.1.0"
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),

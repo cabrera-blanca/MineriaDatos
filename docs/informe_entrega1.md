@@ -15,7 +15,7 @@ Se construyó un pipeline reproducible (Git + DVC + MLflow) que compara 9 config
 Métricas de CV (5 folds, solo train) y de test aislado (20 %, 1.409 filas) **usando el threshold ajustado en CV** (baseline: 0.5).
 
 | name | type | threshold | cv_roc_auc | cv_f2 | test_precision | test_recall | test_f1 | test_f2 | test_roc_auc |
-|---|---|---|---|---|---|---|---|---|---|
+|------|------|-----------|------------|-------|----------------|-------------|---------|---------|--------------|
 | logreg_C0.1 | logreg | 0.18 | 0.827 | 0.725 | 0.437 | 0.839 | 0.575 | 0.708 | 0.812 |
 | logreg_C1 | logreg | 0.17 | 0.827 | 0.725 | 0.437 | 0.844 | 0.576 | 0.712 | 0.812 |
 | logreg_C1_balanced | logreg | 0.37 | 0.827 | 0.724 | 0.437 | 0.836 | 0.574 | 0.707 | 0.812 |
@@ -42,6 +42,6 @@ Con threshold 0.18, en el test del candidato: TP=312, FN=60, FP=402, TN=635 → 
 Modelo registrado v1 → `source_run_id` (run de MLflow) → tags `git_commit` y `data_md5` (hash del dataset en `data/raw/customer_churn_historical.csv.dvc`). `params.yaml` queda como artefacto del run.
 
 ## 7. Limitaciones y próximos pasos
-- ROC-AUC ≈ 0,81: margen de mejora limitado con estos datos (posible feature engineering o tuning más amplio).
+- ROC-AUC ≈ 0,81: margen de mejora limitado con estos datos.
 - Los niveles de riesgo LOW/MEDIUM/HIGH (`params.yaml`: 0.18 / 0.50) son provisorios y se validarán en la Entrega 2.
-- `data/production` no se usó (reservado para monitoreo/drift, Entrega final).
+- `data/production` no se usó (reservado para monitoreo, Entrega final).

@@ -33,12 +33,12 @@ docker login ghcr.io -u <usuario-de-github>     # pide el token como contraseña
 Crear un archivo `.env` junto a `compose.deploy.yaml`:
 
 ```bash
-printf 'API_VERSION=v1.0.1\nAPI_PORT=8000\nLOG_LEVEL=INFO\n' > .env
+printf 'API_VERSION=v1.1.0\nAPI_PORT=8000\nLOG_LEVEL=INFO\n' > .env
 ```
 
 | Variable | Para qué sirve | Default |
 |---|---|---|
-| `API_VERSION` | Versión de la imagen a desplegar | `v1.0.1` |
+| `API_VERSION` | Versión de la imagen a desplegar | `v1.1.0` |
 | `API_PORT` | Puerto publicado en el host | `8000` |
 | `LOG_LEVEL` | Nivel de log | `INFO` |
 
@@ -144,6 +144,22 @@ POST /predict (ejemplo inválido)
 logs
   2026-12-08 17:52:47,400 INFO churn-api - predict request_id=3001b9d4-470d-467a-974d-fd0384008249
   prediction=CHURN probability=0.7694 risk=HIGH model_version=1 ms=23.7
+```
+
+### Actualización de `v1.0.0` a `v1.0.1` (8/12/2026)
+
+```text
+docker compose -f compose.deploy.yaml ps
+  churn-api   ghcr.io/cabrera-blanca/customer-churn-api:v1.0.1   Up (healthy)
+
+GET /health
+  {"status":"ok","model_loaded":true,"model_name":"customer-churn-classifier","model_version":"1","app_version":"1.0.1"}
+
+POST /predict (ejemplo inválido), según los logs
+  WARNING churn-api - validacion request_id=cb57ef1a-999e-4716-bcd4-733efcd742ab
+      campos_invalidos=['tenure', 'Contract', 'MonthlyCharges']
+  WARNING churn-api - request request_id=cb57ef1a-999e-4716-bcd4-733efcd742ab method=POST path='/predict'
+      status=422 ms=1.6 app_version=1.0.1 model_version=1
 ```
 
 ## 10. Problemas frecuentes
