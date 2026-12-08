@@ -34,7 +34,7 @@ Predice la probabilidad de abandono (`Churn`) de clientes de una telco. Clasific
 ├── docs/informe_entrega1.md        # resultados y justificación de la selección del modelo
 └── scripts/setup_remotes.sh        # configura DagsHub (DVC remote)
 ```
-(`.github/workflows/ci.yml` es la integración continua; `monitoring/` queda para el análisis de drift.)
+(`.github/workflows/ci.yml` es la integración continua; `monitoring/` es el análisis de drift.)
 
 ## Instalación
 
@@ -207,6 +207,15 @@ docker compose -f compose.deploy.yaml up -d
 
 Descarga la imagen publicada (no construye). Configuración, verificación, logs y actualización en
 [docs/runbook.md](docs/runbook.md).
+
+## Monitoreo de drift
+
+```bash
+python -m monitoring.drift       # compara entrenamiento contra data/production con Evidently
+```
+
+11 de 19 variables cambiaron (sobre todo cargo mensual y antigüedad) y la probabilidad media de abandono pasa de 0,26 a
+0,44. Interpretación, impacto y acción propuesta en [monitoring/drift.md](monitoring/drift.md).
 
 ## Decisiones de diseño
 

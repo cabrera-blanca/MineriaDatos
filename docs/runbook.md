@@ -87,6 +87,29 @@ Para volver a la versión anterior, repetir los mismos pasos con el número ante
 docker compose -f compose.deploy.yaml down
 ```
 
+## Evidencia de ejecución (8/12/2026)
+
+Host: GitHub Codespaces (`Linux ... 22.04.1-Ubuntu x86_64`, Docker 29.9.2), distinto del equipo de desarrollo (Windows).
+
+```text
+docker compose -f compose.deploy.yaml ps
+  churn-api   ghcr.io/cabrera-blanca/customer-churn-api:v1.0.0   Up (healthy)   0.0.0.0:8000->8000/tcp
+
+GET /health  ->  HTTP/1.1 200 OK
+  {"status":"ok","model_loaded":true,"model_name":"customer-churn-classifier","model_version":"1"}
+
+POST /predict (ejemplo válido)
+  {"prediction":"CHURN","probability":0.7694,"risk_level":"HIGH","model_version":"1",
+   "request_id":"3001b9d4-470d-467a-974d-fd0384008249"}
+
+POST /predict (ejemplo inválido)
+  rechazado, con el detalle de tenure (-12), Contract ("Weekly") y MonthlyCharges ("not-a-number")
+
+logs
+  2026-12-08 17:52:47,400 INFO churn-api - predict request_id=3001b9d4-470d-467a-974d-fd0384008249
+  prediction=CHURN probability=0.7694 risk=HIGH model_version=1 ms=23.7
+```
+
 ## 10. Problemas frecuentes
 
 | Síntoma | Qué revisar |

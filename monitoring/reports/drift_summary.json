@@ -1,0 +1,396 @@
+{
+  "model_version": "1",
+  "filas": {
+    "referencia": 5634,
+    "produccion": 2500
+  },
+  "variables_con_drift": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract"
+  ],
+  "proporcion_con_drift": 0.579,
+  "drift_por_variable": {
+    "tenure": {
+      "metodo": "Wasserstein distance (normed)",
+      "distancia": 0.4827,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "MonthlyCharges": {
+      "metodo": "Wasserstein distance (normed)",
+      "distancia": 0.4846,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "TotalCharges": {
+      "metodo": "Wasserstein distance (normed)",
+      "distancia": 0.177,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "SeniorCitizen": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.004,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "gender": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0056,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "Partner": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0355,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "Dependents": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0392,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "PhoneService": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0064,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "MultipleLines": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0251,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "InternetService": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1149,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "OnlineSecurity": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1174,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "OnlineBackup": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1019,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "DeviceProtection": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1027,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "TechSupport": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1134,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "StreamingTV": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1205,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "StreamingMovies": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1165,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "Contract": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.1059,
+      "umbral": 0.1,
+      "drift": true
+    },
+    "PaperlessBilling": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0546,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "PaymentMethod": {
+      "metodo": "Jensen-Shannon distance",
+      "distancia": 0.0732,
+      "umbral": 0.1,
+      "drift": false
+    },
+    "churn_probability": {
+      "metodo": "Wasserstein distance (normed)",
+      "distancia": 0.7913,
+      "umbral": 0.1,
+      "drift": true
+    }
+  },
+  "cambios": {
+    "promedios": {
+      "tenure": {
+        "referencia": 35.31,
+        "produccion": 26.16
+      },
+      "MonthlyCharges": {
+        "referencia": 68.16,
+        "produccion": 80.3
+      },
+      "TotalCharges": {
+        "referencia": 2324.46,
+        "produccion": 2044.25
+      }
+    },
+    "porcentajes": {
+      "SeniorCitizen": {
+        "0": {
+          "referencia": 82.9,
+          "produccion": 82.5
+        },
+        "1": {
+          "referencia": 17.1,
+          "produccion": 17.5
+        }
+      },
+      "gender": {
+        "Male": {
+          "referencia": 50.2,
+          "produccion": 51.0
+        },
+        "Female": {
+          "referencia": 49.8,
+          "produccion": 49.0
+        }
+      },
+      "Partner": {
+        "No": {
+          "referencia": 52.0,
+          "produccion": 57.0
+        },
+        "Yes": {
+          "referencia": 48.0,
+          "produccion": 43.0
+        }
+      },
+      "Dependents": {
+        "No": {
+          "referencia": 70.6,
+          "produccion": 75.6
+        },
+        "Yes": {
+          "referencia": 29.4,
+          "produccion": 24.4
+        }
+      },
+      "PhoneService": {
+        "Yes": {
+          "referencia": 90.4,
+          "produccion": 91.0
+        },
+        "No": {
+          "referencia": 9.6,
+          "produccion": 9.0
+        }
+      },
+      "MultipleLines": {
+        "No": {
+          "referencia": 48.9,
+          "produccion": 45.9
+        },
+        "Yes": {
+          "referencia": 41.6,
+          "produccion": 45.1
+        },
+        "No phone service": {
+          "referencia": 9.6,
+          "produccion": 9.0
+        }
+      },
+      "InternetService": {
+        "Fiber optic": {
+          "referencia": 45.2,
+          "produccion": 58.6
+        },
+        "DSL": {
+          "referencia": 32.6,
+          "produccion": 30.0
+        },
+        "No": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "OnlineSecurity": {
+        "No": {
+          "referencia": 45.8,
+          "produccion": 59.9
+        },
+        "Yes": {
+          "referencia": 32.0,
+          "produccion": 28.7
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "OnlineBackup": {
+        "No": {
+          "referencia": 43.4,
+          "produccion": 50.2
+        },
+        "Yes": {
+          "referencia": 34.5,
+          "produccion": 38.4
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "DeviceProtection": {
+        "No": {
+          "referencia": 43.1,
+          "produccion": 50.9
+        },
+        "Yes": {
+          "referencia": 34.8,
+          "produccion": 37.6
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "TechSupport": {
+        "No": {
+          "referencia": 46.8,
+          "produccion": 59.9
+        },
+        "Yes": {
+          "referencia": 31.0,
+          "produccion": 28.7
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "StreamingTV": {
+        "No": {
+          "referencia": 39.4,
+          "produccion": 35.9
+        },
+        "Yes": {
+          "referencia": 38.5,
+          "produccion": 52.6
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "StreamingMovies": {
+        "No": {
+          "referencia": 39.6,
+          "produccion": 37.2
+        },
+        "Yes": {
+          "referencia": 38.3,
+          "produccion": 51.4
+        },
+        "No internet service": {
+          "referencia": 22.1,
+          "produccion": 11.4
+        }
+      },
+      "Contract": {
+        "Month-to-month": {
+          "referencia": 54.2,
+          "produccion": 66.5
+        },
+        "Two year": {
+          "referencia": 24.4,
+          "produccion": 13.5
+        },
+        "One year": {
+          "referencia": 21.4,
+          "produccion": 20.0
+        }
+      },
+      "PaperlessBilling": {
+        "Yes": {
+          "referencia": 58.8,
+          "produccion": 66.2
+        },
+        "No": {
+          "referencia": 41.2,
+          "produccion": 33.8
+        }
+      },
+      "PaymentMethod": {
+        "Electronic check": {
+          "referencia": 34.0,
+          "produccion": 43.5
+        },
+        "Bank transfer (automatic)": {
+          "referencia": 22.9,
+          "produccion": 18.4
+        },
+        "Mailed check": {
+          "referencia": 22.6,
+          "produccion": 18.2
+        },
+        "Credit card (automatic)": {
+          "referencia": 20.5,
+          "produccion": 19.9
+        }
+      }
+    }
+  },
+  "predicciones": {
+    "referencia": {
+      "probabilidad_media": 0.2636,
+      "porcentaje_churn": 51.1,
+      "niveles_de_riesgo": {
+        "LOW": 48.9,
+        "MEDIUM": 32.6,
+        "HIGH": 18.4
+      }
+    },
+    "produccion": {
+      "probabilidad_media": 0.4449,
+      "porcentaje_churn": 79.0,
+      "niveles_de_riesgo": {
+        "LOW": 21.0,
+        "MEDIUM": 35.6,
+        "HIGH": 43.4
+      }
+    }
+  },
+  "calidad_de_datos": {
+    "faltantes_en_produccion": {
+      "TotalCharges": 19
+    },
+    "categorias_nuevas": {},
+    "fuera_del_rango_de_entrenamiento": {
+      "tenure": 0,
+      "MonthlyCharges": 9,
+      "TotalCharges": 0
+    }
+  }
+}
