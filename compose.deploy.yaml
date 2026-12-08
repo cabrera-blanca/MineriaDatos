@@ -2,7 +2,7 @@
 # Procedimiento completo en docs/runbook.md
 services:
   api:
-    image: ghcr.io/cabrera-blanca/customer-churn-api:${API_VERSION:-v1.0.0}
+    image: ghcr.io/cabrera-blanca/customer-churn-api:${API_VERSION:-v1.0.1}
     container_name: churn-api
     ports:
       - "${API_PORT:-8000}:8000"

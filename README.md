@@ -208,6 +208,12 @@ docker compose -f compose.deploy.yaml up -d
 Descarga la imagen publicada (no construye). Configuración, verificación, logs y actualización en
 [docs/runbook.md](docs/runbook.md).
 
+## Observabilidad
+
+Cada request tiene un `request_id` (cabecera `X-Request-ID`) y queda registrado con status, duración y versiones de
+aplicación y modelo. `/health` informa ambas versiones. Cómo detectar caídas, errores y latencia:
+[docs/runbook.md](docs/runbook.md#7-logs).
+
 ## Monitoreo de drift
 
 ```bash
