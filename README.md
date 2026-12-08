@@ -198,6 +198,16 @@ git push origin v1.0.0
 GitHub Actions publica `ghcr.io/cabrera-blanca/customer-churn-api:v1.0.0` y crea el release. No se usa `latest`:
 cada despliegue indica la versión exacta. Para descargarla: `docker pull ghcr.io/cabrera-blanca/customer-churn-api:v1.0.0`.
 
+## Despliegue en Linux
+
+```bash
+docker compose -f compose.deploy.yaml pull
+docker compose -f compose.deploy.yaml up -d
+```
+
+Descarga la imagen publicada (no construye). Configuración, verificación, logs y actualización en
+[docs/runbook.md](docs/runbook.md).
+
 ## Decisiones de diseño
 
 - **Partición**: 80/20 estratificada por `Churn`, `random_state=42`. El test se evalúa una sola vez por modelo y **no interviene en la selección**.
